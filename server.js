@@ -13,17 +13,22 @@ const userRouterCus = require("./routers/UserRouterCus");
 const UserRouterTail = require("./routers/UserRouterTail");
 const UserRouterReviews = require("./routers/UserRouterReviews");
 
-// DATABASE
-const connectDB = require("./config/dbatlas");
-connectDB();
+// CORS
+const allowedOrigins = [
+    "https://stich-aura-vite-olive.vercel.app",
+    "http://localhost:5173"
+];
 
-// CORS CONFIGURATION
 const corsOptions = {
-    origin: [
-        "https://stich-aura-vite-olive.vercel.app",
-        "http://localhost:5173"
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true
 };
 
@@ -39,6 +44,9 @@ app.use(
         tempFileDir: "/tmp/"
     })
 );
+
+// DATABASE
+connectDB();
 
 // ROUTES
 app.use("/user", userRouter);
