@@ -17,6 +17,18 @@ const UserRouterReviews = require("./routers/UserRouterReviews");
 const connectDB = require("./config/dbatlas");
 connectDB();
 
+// CORS CONFIGURATION
+const corsOptions = {
+    origin: [
+        "https://stich-aura-vite-olive.vercel.app",
+        "http://localhost:5173"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    credentials: true
+};
+
+app.use(cors(corsOptions));
+
 // MIDDLEWARE
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -27,8 +39,6 @@ app.use(
         tempFileDir: "/tmp/"
     })
 );
-
-app.use(cors());
 
 // ROUTES
 app.use("/user", userRouter);
@@ -50,3 +60,4 @@ const PORT = process.env.PORT || 2007;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
